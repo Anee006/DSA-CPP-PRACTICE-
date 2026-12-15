@@ -1,4 +1,5 @@
 // LeetCode 2295
+// #newnotes
 
 // You are given a 0-indexed array nums that consists of n distinct positive integers. Apply m operations to this array, where in the 
 // ith operation you replace the number operations[i][0] with operations[i][1].
@@ -38,3 +39,17 @@ vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
     }
     return nums;
 }
+
+int main() {
+    vector<int> nums = {1, 2, 4, 6};
+    vector<vector<int>> operations = {{1, 3}, {4, 7}, {6, 1}};
+
+    vector<int> ans = arrayChange(nums, operations);
+
+    for(int x : ans) cout << x << " ";
+
+    return 0;
+}
+
+// TC: O(n + k) , where n = nums.size() and k = no. of operations
+// SC: O(n)
