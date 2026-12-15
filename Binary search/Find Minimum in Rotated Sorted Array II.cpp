@@ -20,14 +20,13 @@ int findMin(vector<int>& nums) {
         // compare the mid element with the last element (high)
 
         // Case 1: min is at mid or somewhere to its left
-        if(nums[mid] < nums[high]) high = mid; // the portion from mid to high is sorted. Thus, its smallest element is at mid
+        if(nums[mid] < nums[high]) high = mid; // the portion from mid to high is sorted. Thus, keep mid, eliminate right side
 
         // Case 2: min is at right side of mid
-        else if(nums[mid] > nums[high]) low = mid + 1; // everything from low through mid can be eliminated
+        else if(nums[mid] > nums[high]) low = mid + 1; // eliminate left side including mid
 
         // Case 3: nums[mid] == nums[high]
-        // can't determine which side contains the min because duplicates exist. So, eliminate 1 element from right
-        else high--; 
+        else high--; // can't determine which side contains min, bcoz duplicates exist. So, eliminate 1 element from right
     }
 
     return nums[low];
