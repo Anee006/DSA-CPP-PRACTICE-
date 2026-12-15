@@ -20,9 +20,9 @@ bool isPerfectSquare(int num) {
 
         if(square == num) return true; // perfect square found
 
-        else if(square < num) low = mid + 1; // search right
+        else if(square < num) low = mid + 1; // number is too small, search right half
 
-        else high = mid - 1; // search left
+        else high = mid - 1; // search left half
     }   
     return false;
 }
@@ -34,3 +34,6 @@ int main() {
 
     return 0;
 }
+
+// TC: O(log n)
+// SC: O(1)
