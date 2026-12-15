@@ -1,5 +1,6 @@
 // LeetCode 79
 // Using DFS + Backtracking
+// #newnotes
 
 // Given an m x n grid of characters board and a string word, return true if word exists in the grid. The word can be constructed 
 // from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. 
@@ -58,6 +59,15 @@ bool exist(vector<vector<char>>& board, string word) {
         }
     }
     return false;
+}
+
+int main(){
+    vector<vector<char>> board = {{'A', 'B', 'C', 'E'}, {'S', 'F', 'C', 'S'}, {'A', 'D', 'E', 'E'}};
+    string word = "ABCCED";
+
+    exist(board, word) ? cout << "True" : cout << "False";
+
+    return 0;
 }
 
 // Let: m = number of rows , n = number of columns , L = length of the word
