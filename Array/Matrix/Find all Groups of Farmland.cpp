@@ -48,3 +48,21 @@ vector<vector<int>> findFarmland(vector<vector<int>>& land) {
     }
     return ans;
 }
+
+int main() {
+    vector<vector<int>> land = {{1, 0, 0}, {0, 1, 1}, {0, 1, 1}};
+
+    vector<vector<int>> ans = findFarmland(land);
+
+    for(int i = 0; i < ans.size(); i++) {
+        for(int j = 0; j < ans[i].size(); j++) {
+            cout << ans[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+
+// TC: O(m * n)
+// SC: O(1)
