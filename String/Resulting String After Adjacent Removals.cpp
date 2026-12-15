@@ -23,16 +23,29 @@ string resultingString(string s) {
 
     for(char c : s) {
         if(!res.empty()) {
-            char top = res.back(); // compare every character with the top character of the stack
+            char top = res.back(); // retrieves the last character currently stored in res (res.back() = top of stack)
 
-            // check if characters are consecutive (difference is either 1 or 25)
+            // check if characters are consecutive (difference is either 1 or 25 means the characters are consecutive alphabetically)
             if(abs(top - c) == 1 || abs(top - c) == 25) {
-                res.pop_back(); // if consecutive, remove top character and skip current character
-                continue;
+                res.pop_back(); // if consecutive, remove both top characters (res.pop_back() = pop from stack)
+
+                continue; // skips the remaining statements in the current loop iteration (prevents the current character from being added)
             }
         }
-        res.push_back(c); // push the current character onto the stack
+        res.push_back(c); // push the current character onto the stack if no pair was found
     }
     return res;
 }
 
+int main() {
+    string s = "zadb";
+
+    string res = resultingString(s);
+
+    cout << res;
+
+    return 0;
+}
+
+// TC: O(n)
+// SC: O(n)
