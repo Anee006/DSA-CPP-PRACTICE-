@@ -30,5 +30,14 @@ int longestOnes(vector<int>& nums, int k) {
     return maxLen;
 }
 
+int main() {
+    vector<int> nums = {1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0};
+    int k = 2;  
+
+    cout << longestOnes(nums, k);
+
+    return 0;
+}
+
 // TC: O(n)
 // SC: O(1)
