@@ -2,6 +2,9 @@
 
 // Given an m x n integer matrix matrix, if an element is 0, set its entire row and column to 0's. You must do it in place.
 
+// Input: matrix = [[1,1,1],[1,0,1],[1,1,1]]
+// Output: [[1,0,1],[0,0,0],[1,0,1]]
+
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -13,7 +16,6 @@ void setZeroes(vector<vector<int>>& matrix) {
     // set the first row and first column as markers instead of creating separate arrays
     bool firstRow = false; // indicates whether the first row originally contained a zero
     bool firstCol = false; // indicates whether the first col originally contained a zero
-
 
     // i --> traverses row, j --> traverses col
 
@@ -72,6 +74,21 @@ void setZeroes(vector<vector<int>>& matrix) {
     if(firstCol) {
         for(int i = 0; i < m; i++) matrix[i][0] = 0;
     }
+}
+
+int main() {
+    vector<vector<int>> matrix = {{1, 1, 1}, {1, 0, 1}, {1, 1, 1}};
+
+    setZeroes(matrix);
+
+    for(int i = 0; i < matrix.size(); i++) {
+        for(int j = 0; j < matrix[i].size(); j++) {
+            cout << matrix[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
 }
 
 // TC: O(m * n)
