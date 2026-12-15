@@ -24,3 +24,13 @@ int findMaxConsecutiveOnes(vector<int>& nums) {
     return maxCount;
 }
 
+int main() {
+    vector<int> nums = {1, 1, 0, 1, 1, 1};
+
+    cout << findMaxConsecutiveOnes(nums);
+
+    return 0;
+}
+
+// TC: O(n)
+// SC: O(1)
