@@ -56,3 +56,14 @@ int longestSubarray(vector<int>& nums) {
     }
     return ans;
 }
+
+int main() {
+    vector<int> nums = {1, 2, 3, 1, 2};
+
+    cout << longestSubarray(nums);
+
+    return 0;
+}
+
+// TC: O(n)
+// SC: O(n)
