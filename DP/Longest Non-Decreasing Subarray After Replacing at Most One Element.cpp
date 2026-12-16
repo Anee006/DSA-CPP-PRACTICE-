@@ -19,14 +19,14 @@ int longestSubarray(vector<int>& nums) {
     if(n == 0) return 0;
 
     // calculate left array
-    vector<int> left(n, 1);
+    vector<int> left(n, 1); // left[i]: Length of the longest non-decreasing subarray ending at index i
 
     for(int i = 1; i < n; i++) {
         if(nums[i] >= nums[i - 1]) left[i] = left[i - 1] + 1;
     }
 
     // calculate right array
-    vector<int> right(n, 1);
+    vector<int> right(n, 1); // right[i]: Length of the longest non-decreasing subarray starting at index i
 
     for(int i = n - 2; i >= 0; i--) {
         if(nums[i] <= nums[i + 1]) right[i] = right[i + 1] + 1;
