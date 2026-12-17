@@ -24,3 +24,14 @@ int findMin(vector<int>& nums) {
     
     return nums[low];
 }
+
+int main() {
+    vector<int> nums = {4, 5, 6, 7, 0, 1, 2};
+
+    cout << findMin(nums);
+
+    return 0;
+}
+
+// TC: O(log n)
+// SC: O(1)
