@@ -16,8 +16,39 @@ Hence, we return 2.
 #include <vector>
 using namespace std;
 
+int longestMonotonicSubarray(vector<int>& nums) {
+    int inc = 1; // length of the current strictly increasing subarray
+    int dec = 1; // length of the current strictly decreasing subarray
+    int ans = 1; // max length found so far
+
+    for(int i = 1; i < nums.size(); i++) {
+        if(nums[i] > nums[i - 1]) { // increasing subarray
+            inc++;
+            dec = 1; // reset dec
+        }
+
+        else if(nums[i] < nums[i - 1]) {
+            dec++; // decreasing subarray
+            inc = 1; // reset inc
+        }
+
+        else { // reset both
+            inc = 1;
+            dec = 1;
+        }
+
+        ans = max(ans, max(inc, dec));
+    }
+    return ans;
+}
+
 int main() {
     vector<int> nums = {1, 4, 3, 3, 2};
 
+    cout << longestMonotonicSubarray(nums);
+
     return 0;
 }
+
+// TC: O(n)
+// SC: O(1)
