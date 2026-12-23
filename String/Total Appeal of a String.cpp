@@ -1,4 +1,5 @@
 // LeetCode 2262
+// #newnotes
 
 // The appeal of a string is the number of distinct characters found in the string. For example, the appeal of "abbca" is 3 because it has 3 
 // distinct characters: 'a', 'b', and 'c'. Given a string s, return the total appeal of all of its substrings.
@@ -16,14 +17,41 @@ Explanation: The following are the substrings of "abbca":
 The total sum is 5 + 7 + 7 + 6 + 3 = 28.
 */
 
+// LOGIC:
+// Instead of calculating the appeal of every substring, calculate how much each character contributes to the total.
+// A character contributes 1 to the appeal of a substring if it appears at least once in that substring.
+
 #include <iostream>
 #include <vector>
 using namespace std;
 
+long long appealSum(string s) {
+    int n = s.length();
+    vector<int> last(26, -1); // stores the last occurrence of each character
+
+    long long total = 0;
+
+    for(int i = 0; i < n; i++) {
+        int c = s[i] - 'a'; // // find the index of the current character
+
+        long long contri = (long long)(i - last[c]) * (n - i); // calculate contribution of this character
+
+        total += contri; // add contribution to ans
+
+        last[c] = i; // update last occurrence
+    }
+    return total;
+}
+
 int main() {
     string s = "abbca";
 
-    return 0;
+    long long ans = appealSum(s);
 
+    cout << ans;
+
+    return 0;
 }
  
+//  TC: O(n)
+// SC: O(1)
